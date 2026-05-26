@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "author": "Karim Abdelwahed",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -28.8, "left": -91.16, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 7.6, "left": 441.6, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "pillBtn",
+      "top": 179,
+      "left": 67.2,
+      "attrs": { "color": "green", "label": "Pill Detected", "xray": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "greenLed",
+      "top": -157.2,
+      "left": 263,
+      "attrs": { "color": "green", "label": "Success" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "yellowLed",
+      "top": -90,
+      "left": 205.4,
+      "attrs": { "color": "yellow", "label": "Processing" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "redLed",
+      "top": -22.8,
+      "left": 311,
+      "attrs": { "color": "red", "label": "Error" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 165.6,
+      "left": 453,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 294.4,
+      "left": 216.8,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:18", "servo1:PWM", "orange", [] ],
+    [ "esp:27", "pillBtn:1.r", "green", [] ],
+    [ "esp:25", "greenLed:A", "green", [] ],
+    [ "greenLed:C", "esp:GND.1", "black", [] ],
+    [ "esp:26", "yellowLed:A", "yellow", [] ],
+    [ "yellowLed:C", "esp:GND.1", "black", [] ],
+    [ "esp:14", "redLed:A", "red", [] ],
+    [ "redLed:C", "esp:GND.1", "black", [] ],
+    [ "esp:12", "bz1:1", "purple", [] ],
+    [ "bz1:2", "esp:GND.1", "black", [] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "h-288", "v-182.4" ] ],
+    [ "esp:5V", "lcd1:VCC", "red", [ "h-28.65", "v163.2", "h38.4" ] ],
+    [ "esp:21", "lcd1:SDA", "green", [ "h28.8", "v297.6" ] ],
+    [ "esp:22", "lcd1:SCL", "green", [ "h86.4", "v9.6" ] ],
+    [ "esp:GND.1", "servo1:GND", "black", [ "h-67.05", "v-278.4", "h556.8", "v211.2" ] ],
+    [ "servo1:V+", "esp:5V", "green", [ "h-624", "v0.1" ] ],
+    [ "pillBtn:2.r", "esp:GND.1", "green", [ "h0.2", "v57.8", "h-278.4", "v-115.2" ] ]
+  ],
+  "dependencies": {}
+}
